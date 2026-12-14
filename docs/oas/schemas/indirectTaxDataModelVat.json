@@ -7,30 +7,37 @@
       "properties": {
         "incorporationId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Company incorporation Id"
         },
         "city": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "name": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Name of customer?"
         },
         "combinationGroupID": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the name of the combination group this company belongs to?"
         },
         "state": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which State is the buyer located?"
         },
         "postCode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the postcode of the ship to address?"
         },
         "countriesFixedEstablishment": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the customer have a fixed establishment?"
         },
         "isGovernment": {
@@ -97,10 +104,12 @@
         },
         "buyerVatId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the customer's VAT ID?"
         },
         "warehouseLicenceNumber": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Buyer's VAT / excise warehouse licence number"
         },
         "isCharity": {
@@ -110,6 +119,7 @@
         },
         "localTaxId": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "isGoldMiner": {
@@ -119,6 +129,7 @@
         },
         "vatGroupID": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the name of the VAT Group this company belongs to?"
         },
         "type": {
@@ -148,6 +159,7 @@
         },
         "address": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "buildingNumber": {
@@ -156,10 +168,12 @@
         },
         "id": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the customer's company ID?"
         },
         "countriesFiscalRepresentative": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the buyer have a fiscal representative?"
         },
         "isTravelAgent": {
@@ -169,6 +183,7 @@
         },
         "countriesImportDefermentLicence": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the customer have a licence for import deferment?"
         },
         "vatWithholding": {
@@ -178,6 +193,7 @@
         },
         "countriesVATRegistration": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the customer have a VAT registration?"
         },
         "isTrader": {
@@ -197,10 +213,12 @@
       "properties": {
         "documentNote": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "deliveryPartyName": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Delivery party name"
         },
         "deliveryMethod": {
@@ -214,10 +232,12 @@
         },
         "number": {
           "type": "string",
+          "maxLength": 1000,
           "description": "E-invoice number"
         },
         "buyerElectronicAddress": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "allowanceOrChargeAmount": {
@@ -227,14 +247,17 @@
         },
         "deliveryLocationId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Peppol - An identifier for the location at which the goods and services are delivered."
         },
         "buyerReference": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "accountingCost": {
           "type": "string",
+          "maxLength": 1000,
           "description": "A textual value that specifies where to book the relevant data into the Buyer's financial accounts"
         },
         "deliveryLocationSchemeId": {
@@ -495,6 +518,7 @@
         },
         "sellerElectronicAddress": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         }
       }
@@ -535,10 +559,12 @@
         },
         "filingAgentCompanyName": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Name of the agent/fiscal representative"
         },
         "filingAgentIndividualTaxId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Tax Id of the legal representative of the fiscal representative "
         },
         "mpRegisteredForOSS": {
@@ -548,6 +574,7 @@
         },
         "filingAgentContactName": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Contact name of the agent/fiscal representative"
         },
         "isMarketplace": {
@@ -562,6 +589,7 @@
         },
         "filingAgentAddress": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Address of the agent/fiscal representative"
         },
         "partyAEstablishmentCountry": {
@@ -578,6 +606,7 @@
         },
         "filingAgentVatId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "VAT Id of the agent/fiscal representative"
         },
         "partyCVatIdCountry": {
@@ -720,6 +749,7 @@
         },
         "itemID": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the ID of the item?"
         },
         "measurement": {
@@ -906,6 +936,9 @@
             "Petrol (leaded)",
             "Leasing of a building",
             "Letting of a building",
+            "Letting of agricultural land and buildings",
+            "Lease of a building conferring a right in rem",
+            "Letting of furnished residential accommodation",
             "Letting agency services",
             "Livestock",
             "Liquid petroleum gas (LPG)",
@@ -1098,6 +1131,7 @@
         },
         "tariffCode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the tariff code?"
         },
         "origin": {
@@ -1169,6 +1203,7 @@
         },
         "rateCategory": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the VAT rate category?"
         },
         "unit": {
@@ -1222,6 +1257,7 @@
         },
         "description": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Item description"
         },
         "originalVatAmountToCheckCurrency3": {
@@ -1321,30 +1357,37 @@
       "properties": {
         "name": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Name of supplier"
         },
         "city": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "combinationGroupID": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the name of the combination group this company belongs to?"
         },
         "incorporationId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Company incorporation Id"
         },
         "sellerNonUnionOssId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the seller's non-Union OSS ID?"
         },
         "postCode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the postcode of the ship from address?"
         },
         "state": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which State is the seller located?"
         },
         "countryNonUnionOssId": {
@@ -1363,6 +1406,7 @@
         },
         "countriesFixedEstablishment": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the seller have a fixed establishment?"
         },
         "annualRevenue": {
@@ -1407,6 +1451,7 @@
         },
         "warehouseLicenceNumber": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Seller's VAT / excise warehouse licence number"
         },
         "isEligibleEducationalBody": {
@@ -1439,10 +1484,12 @@
         },
         "vatGroupID": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the name of the VAT Group this company belongs to?"
         },
         "localTaxId": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "isCharity": {
@@ -1459,6 +1506,7 @@
         },
         "address": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "establishedCountry": {
@@ -1470,18 +1518,22 @@
         },
         "countriesFiscalRepresentative": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the supplier have a fiscal representative?"
         },
         "id": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the supplier's company ID?"
         },
         "sellerIossId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the seller's IOSS ID?"
         },
         "countriesImportDefermentLicence": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the seller have a licence for import deferment?"
         },
         "euDistanceSellingThreshold": {
@@ -1496,6 +1548,7 @@
         },
         "sellerVatId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the seller's VAT ID?"
         },
         "countrySellerIossId": {
@@ -1507,10 +1560,12 @@
         },
         "sellerUnionOssId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the seller's Union OSS ID?"
         },
         "countriesVATRegistration": {
           "type": "string",
+          "maxLength": 1000,
           "description": "In which countries does the supplier have a VAT registration?"
         },
         "registrationThreshold": {
@@ -1539,10 +1594,12 @@
         },
         "accountNumber": {
           "type": "string",
+          "maxLength": 1000,
           "description": "GL account number"
         },
         "bookingCurrency": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         }
       }
@@ -1623,6 +1680,7 @@
         },
         "taxCode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Tax code from the source system"
         },
         "isCustomsProcedureRemoval": {
@@ -1657,6 +1715,7 @@
         },
         "taxCodeDescription": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "optedToTax": {
@@ -1666,6 +1725,7 @@
         },
         "customsClearanceReference": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "businessUsage": {
@@ -1770,6 +1830,7 @@
       "properties": {
         "payeeFinancialAccountName": {
           "type": "string",
+          "maxLength": 1000,
           "description": "The name of the payment account, at a payment service provider, to which payment should be made."
         },
         "paymentMeansCode": {
@@ -1863,18 +1924,22 @@
         },
         "payeeFinancialAccountId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "A unique identifier of the financial payment account, at a payment service provider, to which payment should be made. Such as IBAN or BBAN."
         },
         "payeeFinancialInstitutionBranchId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "An identifier for the payment service provider where a payment account is located. Such as a BIC or a national clearing code where required. No identification scheme Identifier to be used."
         },
         "paymentTerms": {
           "type": "string",
+          "maxLength": 1000,
           "description": "A textual description of the payment terms that apply to the amount due for payment (Including description of possible penalties). In case the Amount due for payment (BT-115) is positive, either the Payment due date (BT-9) or the Payment terms (BT-20) shall be present."
         },
         "paymentId": {
           "type": "string",
+          "maxLength": 1000,
           "description": "A textual value used to establish a link between the payment and the Invoice, issued by the Seller. Used for creditor's critical reconciliation information. This information element helps the Seller to assign an incoming payment to the relevant payment process."
         }
       }
@@ -1884,22 +1949,27 @@
       "properties": {
         "currency3": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "atcud": {
           "type": "string",
+          "maxLength": 1000,
           "description": "ATCUD number"
         },
         "currency2": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "permitNumber": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "docNumber": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the document number?"
         },
         "discount": {
@@ -1917,6 +1987,7 @@
         },
         "originalDocNumber": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Number of original invoice"
         },
         "lineNumber": {
@@ -1962,8 +2033,11 @@
           "description": "What is the status of the document"
         },
         "exchangeRate": {
-          "type": "number",
-          "description": "What is the exchange rate?"
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "What is the exchange rate? One value per fromcurr_tocurr_date key."
         },
         "vatInclusiveOrExclusive": {
           "type": "string",
@@ -1979,10 +2053,12 @@
         },
         "currency": {
           "type": "string",
+          "maxLength": 1000,
           "description": "What is the currency on the document?"
         },
         "currency4": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         }
       }
@@ -2157,18 +2233,22 @@
       "properties": {
         "shipToCity": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship to city"
         },
         "shipFromAddress1": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship from address 1"
         },
         "shipFromAddress2": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship from address 2"
         },
         "shipFromAddress3": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship from address line 3"
         },
         "departureCountry": {
@@ -2187,14 +2267,17 @@
         },
         "shipToAddress3": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship to address line 3"
         },
         "regionShipTo": {
           "type": "string",
+          "maxLength": 1000,
           "description": ""
         },
         "shipToAddress2": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship to address 2"
         },
         "shipTo": {
@@ -2206,18 +2289,22 @@
         },
         "shipFromPostcode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship from postcode"
         },
         "shipToPostcode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship to postcode"
         },
         "shipToState": {
           "type": "string",
+          "maxLength": 1000,
           "description": "State the goods are shipped to"
         },
         "shipToAddress1": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship to address 1"
         },
         "countryImport": {
@@ -2229,6 +2316,7 @@
         },
         "shipFromState": {
           "type": "string",
+          "maxLength": 1000,
           "description": "State the goods are shipped from"
         },
         "arrivalCountry": {
@@ -2247,10 +2335,12 @@
         },
         "regionShipFrom": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Region that the goods are shipped from"
         },
         "shipFromCity": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Ship from city"
         },
         "shipFrom": {
@@ -2262,50 +2352,62 @@
         },
         "placeOfGoodsAddress1": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of goods address 1"
         },
         "placeOfGoodsAddress2": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of goods address 2"
         },
         "placeOfGoodsAddress3": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of goods address line 3"
         },
         "placeOfGoodsCity": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of goods city"
         },
         "placeOfGoodsState": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of goods state"
         },
         "placeOfGoodsPostcode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of goods postcode"
         },
         "placeOfServiceAddress1": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of service address 1"
         },
         "placeOfServiceAddress2": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of service address 2"
         },
         "placeOfServiceAddress3": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of service address line 3"
         },
         "placeOfServiceCity": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of service city"
         },
         "placeOfServiceState": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of service state"
         },
         "placeOfServicePostcode": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Place of service postcode"
         }
       }
@@ -2404,22 +2506,27 @@
         },
         "valueTypeText1": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Flex field text 1"
         },
         "valueTypeText2": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Flex field text 2"
         },
         "valueTypeText3": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Flex field text 3"
         },
         "valueTypeText4": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Flex field text 4"
         },
         "valueTypeText5": {
           "type": "string",
+          "maxLength": 1000,
           "description": "Flex field text 5"
         }
       }
