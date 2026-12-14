@@ -3,7 +3,7 @@
   "info": {
     "description": "## Tax Agile API provides a RESTful implementation of the functionality in our web application.\n\n Requres an Account ID and API Key pair for the `POST /v1/auth` endpoint which will return a short-lived JWT Bearer token in the response. \n\n Use the Bearer token in the Authorization header of subsequent requests. \n\n Please [contact us](https://www.vatcalc.com/contact/) if you would like a demo and access. \n\n Transactions are sent in the Tax Agile VAT data model format: <a href=\"docs/oas/schemas/indirectTaxDataModelVat.json\" download>download the VAT data model (JSON schema)</a>. \n\n  ##### Find out more about our products on our website [vatcalc.com](https://www.vatcalc.com/)\n",
     "title": "Tax Agile API Specification",
-    "version": "1.4.10",
+    "version": "1.4.11",
     "contact": {
       "name": "Tax Agile Support",
       "url": "https://vatcalc.freshdesk.com/support/home"
@@ -98,7 +98,7 @@
         "description": "Send a transaction to the determination engine for VAT. The request body supports a large number of conditions which may be true on your transaction, but all are not required. It can be helpful to use VAT Advisor to enter a sample transaction to understand the request body you need to send. The transaction can be stored if you include the query parameter commit=true if stored, the response will provide a uuid.",
         "requestBody": {
           "required": true,
-          "description": "The payload body requires a JSON object which represents the transaction. If fields are missing, the API will return a response object with context enriched guidance on how to correct the request. Then the caller can resend an updated transaction. \n\n The transaction follows the Tax Agile VAT data model format: <a href=\"docs/oas/schemas/indirectTaxDataModelVat.json\" download>download the VAT data model (JSON schema)</a>.",
+          "description": "The payload body requires a JSON object which represents the transaction. If fields are missing, the API will return a response object with context enriched guidance on how to correct the request. Then the caller can resend an updated transaction. \n\n The transaction follows the Tax Agile VAT data model format: <a href=\"docs/oas/schemas/indirectTaxDataModelVat.json\" download>download the VAT data model (JSON schema)</a>. \n\n ### Exchange rates\n\n When the determination needs an amount in a currency other than `document.currency` (for example for the VAT return boxes of a country), Tax Agile converts it at the rate for that currency pair on the date the determination uses. The rate comes from, in this order:\n\n - the fixed euro conversion rate, between EUR and a currency the euro replaced (HRK from 2023-01-01, BGN from 2026-01-01)\n - the national bank when converting to PLN, CHF, NOK, GBP, HUF or CZK, otherwise the European Central Bank: the rate of the date, or the most recent rate published in the 30 days before it\n - for a pair no bank publishes (for example USD to BHD, or GBP to MUR), a cross rate through USD, using the European Central Bank rate for a currency it publishes and Tax Agile's USD rate table, currently updated monthly, for the others\n\n To use your own rate, send it in `document.exchangeRate` as an object keyed by the currency pair and date, `{\"<FROM>_<TO>_<yyyy-mm-dd>\": <rate>}`, where the rate is the number of units of `<TO>` for one unit of `<FROM>`. For example: `\"exchangeRate\": { \"USD_BHD_2026-12-14\": 0.376 }`. A rate you send is used instead of the rates above. A plain number in `document.exchangeRate` is not used as a rate.\n\n The `<TO>` currency and the date are decided by the determination. When no rate is found, the API answers 400 with `VD003`, and the message names the key to send (see the 400 examples). Instead of a rate, you can send the amounts already in that currency in a currency slot: `document.currency2` with `item.valueCurrency2` and `item.vatAmountToCheckCurrency2`.\n\n Transactions sent with `POST /v1/datamanager/vat/uploads` are converted with the same rates.",
           "content": {
             "application/json": {
               "schema": {
@@ -149,12 +149,24 @@
           },
           "400": {
             "x-summary": "Bad request",
-            "description": "Bad request\n\n| Error code | Message |\n|------|-------------|\n| VD001 | Request body data malformed |\n| VD002 | Unhandled content-type |\n| VD003 | Missing field in data |\n| VD007 | Specified taxCodeScheme is not supported |",
+            "description": "Bad request\n\n| Error code | Message |\n|------|-------------|\n| VD001 | Request body data malformed |\n| VD002 | Unhandled content-type |\n| VD003 | Missing field in data, including a missing exchange rate (see Exchange rates in the request body) |\n| VD007 | Specified taxCodeScheme is not supported |",
             "content": {
               "application/json": {
-                "example": {
-                  "errorCode": "VD003",
-                  "message": "Missing field: date.docDate | Hint: What is the date of the document?"
+                "examples": {
+                  "missingField": {
+                    "summary": "Missing field",
+                    "value": {
+                      "errorCode": "VD003",
+                      "message": "Missing field: date.docDate | Hint: What is the date of the document?"
+                    }
+                  },
+                  "missingExchangeRate": {
+                    "summary": "Missing exchange rate",
+                    "value": {
+                      "errorCode": "VD003",
+                      "message": "Missing field: document.exchangeRate | Hint: What is the exchange rate? | Help: No exchange rate from USD to BHD is published for 2026-09-15. Send it as document.exchangeRate {\"USD_BHD_2026-09-15\": <rate>}, or send the amounts in BHD in a currency slot (document.currency2 = BHD with item.valueCurrency2 and item.vatAmountToCheckCurrency2)."
+                    }
+                  }
                 },
                 "schema": {
                   "$ref": "#/components/schemas/errorResponse"

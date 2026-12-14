@@ -1,4 +1,13 @@
 # Change Log
+### v1.4.11 - 2026-12-14
+* The Tax Agile API release of 2026-12-11 changed how amounts are converted between currencies. This release documents that change, and the cross rate through USD added on 2026-12-14
+* Changed ``` POST /v1/determination/vat/transactions ```: when no exchange rate is found for an amount that has to be converted to another currency, the API answers 400 with `VD003`, and the message states the required rate to send.
+* Documented how to send your own exchange rate in `document.exchangeRate`: an object keyed by currency pair and date, used instead of Tax Agile's rate. A plain number is not used as a rate
+* The same exchange rates apply to transactions sent with ``` POST /v1/datamanager/vat/uploads ```
+* Updated the [VAT data model](oas/schemas/indirectTaxDataModelVat.json): `document.exchangeRate` is now published as an object of rates keyed by currency pair and date, free text fields state their 1000 character limit, and `item.itemType` has three new values: `Letting of agricultural land and buildings`, `Lease of a building conferring a right in rem` and `Letting of furnished residential accommodation`
+* Updated [API Documentation](../redoc-static.html)
+* Release note [Release](https://github.com/taxagile/developer-hub/releases/tag/v1.4.11)
+
 ### v1.4.10 - 2026-11-23
 * The VAT data model is now published as [indirectTaxDataModelVat](oas/schemas/indirectTaxDataModelVat.json), refreshed to the current data model, including the latest `item.itemType` values. It's used by ``` POST /v1/determination/vat/transactions ``` and ``` POST /v1/datamanager/vat/uploads ```
 * Updated [API Documentation](../redoc-static.html)
