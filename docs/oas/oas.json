@@ -3,7 +3,7 @@
   "info": {
     "description": "## Tax Agile API provides a RESTful implementation of the functionality in our web application.\n\n Requres an Account ID and API Key pair for the `POST /v1/auth` endpoint which will return a short-lived JWT Bearer token in the response. \n\n Use the Bearer token in the Authorization header of subsequent requests. \n\n Please [contact us](https://www.vatcalc.com/contact/) if you would like a demo and access. \n\n Transactions are sent in the Tax Agile VAT data model format: <a href=\"docs/oas/schemas/indirectTaxDataModelVat.json\" download>download the VAT data model (JSON schema)</a>. \n\n  ##### Find out more about our products on our website [vatcalc.com](https://www.vatcalc.com/)\n",
     "title": "Tax Agile API Specification",
-    "version": "1.4.11",
+    "version": "1.4.12",
     "contact": {
       "name": "Tax Agile Support",
       "url": "https://vatcalc.freshdesk.com/support/home"
@@ -95,7 +95,7 @@
     "/v1/determination/vat/transactions": {
       "post": {
         "summary": "Send a transaction and receive a VAT determination.",
-        "description": "Send a transaction to the determination engine for VAT. The request body supports a large number of conditions which may be true on your transaction, but all are not required. It can be helpful to use VAT Advisor to enter a sample transaction to understand the request body you need to send. The transaction can be stored if you include the query parameter commit=true if stored, the response will provide a uuid.",
+        "description": "Send a transaction to the determination engine for VAT. The request body supports a large number of conditions which may be true on your transaction, but all are not required. It can be helpful to use VAT Advisor to enter a sample transaction to understand the request body you need to send. The transaction can be stored if you include the query parameter commit=true if stored, the response will provide a uuid. \n\n ### Custom rules\n\n If your organization has custom rules set up in Tax Agile, they apply to every transaction sent to this endpoint. A custom rule has a condition, and when a transaction meets it, the rule sets a transaction field (for example `locations.shipTo`) or a value of the determination (for example the place of supply) before the determination runs.\n\n The response then has a `customRules` object with the rules that changed the transaction, what each one changed, and any warnings. It's only present when there is something to report, and it can also be part of a 400 response with `VD003`, because a rule can be the reason the determination could not be completed.",
         "requestBody": {
           "required": true,
           "description": "The payload body requires a JSON object which represents the transaction. If fields are missing, the API will return a response object with context enriched guidance on how to correct the request. Then the caller can resend an updated transaction. \n\n The transaction follows the Tax Agile VAT data model format: <a href=\"docs/oas/schemas/indirectTaxDataModelVat.json\" download>download the VAT data model (JSON schema)</a>. \n\n ### Exchange rates\n\n When the determination needs an amount in a currency other than `document.currency` (for example for the VAT return boxes of a country), Tax Agile converts it at the rate for that currency pair on the date the determination uses. The rate comes from, in this order:\n\n - the fixed euro conversion rate, between EUR and a currency the euro replaced (HRK from 2023-01-01, BGN from 2026-01-01)\n - the national bank when converting to PLN, CHF, NOK, GBP, HUF or CZK, otherwise the European Central Bank: the rate of the date, or the most recent rate published in the 30 days before it\n - for a pair no bank publishes (for example USD to BHD, or GBP to MUR), a cross rate through USD, using the European Central Bank rate for a currency it publishes and Tax Agile's USD rate table, currently updated monthly, for the others\n\n To use your own rate, send it in `document.exchangeRate` as an object keyed by the currency pair and date, `{\"<FROM>_<TO>_<yyyy-mm-dd>\": <rate>}`, where the rate is the number of units of `<TO>` for one unit of `<FROM>`. For example: `\"exchangeRate\": { \"USD_BHD_2026-12-14\": 0.376 }`. A rate you send is used instead of the rates above. A plain number in `document.exchangeRate` is not used as a rate.\n\n The `<TO>` currency and the date are decided by the determination. When no rate is found, the API answers 400 with `VD003`, and the message names the key to send (see the 400 examples). Instead of a rate, you can send the amounts already in that currency in a currency slot: `document.currency2` with `item.valueCurrency2` and `item.vatAmountToCheckCurrency2`.\n\n Transactions sent with `POST /v1/datamanager/vat/uploads` are converted with the same rates.",
@@ -166,10 +166,36 @@
                       "errorCode": "VD003",
                       "message": "Missing field: document.exchangeRate | Hint: What is the exchange rate? | Help: No exchange rate from USD to BHD is published for 2026-09-15. Send it as document.exchangeRate {\"USD_BHD_2026-09-15\": <rate>}, or send the amounts in BHD in a currency slot (document.currency2 = BHD with item.valueCurrency2 and item.vatAmountToCheckCurrency2)."
                     }
+                  },
+                  "customRuleApplied": {
+                    "summary": "Not completed, custom rule applied",
+                    "description": "A custom rule set a tax code that has no tax code mapping. The `customRules` object shows what the rule changed.",
+                    "value": {
+                      "errorCode": "VD003",
+                      "message": "The determination could not be completed",
+                      "customRules": {
+                        "applied": [
+                          {
+                            "ruleId": "3f0c2a5e-8d41-4b7a-9c36-5e1f7a2b9d04",
+                            "name": "Tax code for Customer A",
+                            "version": 2,
+                            "changes": [
+                              {
+                                "targetType": "field",
+                                "target": "transactionDetail.taxCode",
+                                "before": "S1",
+                                "after": "S2"
+                              }
+                            ]
+                          }
+                        ],
+                        "warnings": []
+                      }
+                    }
                   }
                 },
                 "schema": {
-                  "$ref": "#/components/schemas/errorResponse"
+                  "$ref": "#/components/schemas/determinationVatResponse400"
                 }
               }
             }
@@ -3877,9 +3903,162 @@
                 }
               }
             }
+          },
+          "customRules": {
+            "$ref": "#/components/schemas/customRulesResult"
           }
         },
         "type": "object"
+      },
+      "determinationVatResponse400": {
+        "title": "VAT Determination - Error",
+        "description": "Standardised error response returned with a code and message, and the custom rules when they changed the transaction or have warnings",
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "type": "string",
+            "example": "VD003"
+          },
+          "message": {
+            "type": "string",
+            "example": "The determination could not be completed"
+          },
+          "customRules": {
+            "$ref": "#/components/schemas/customRulesResult"
+          }
+        }
+      },
+      "customRulesResult": {
+        "title": "Custom rules",
+        "description": "Your organization's custom rules that changed this transaction, and warnings about them. Only present when a rule changed something or there is a warning.",
+        "type": "object",
+        "required": [
+          "applied",
+          "warnings"
+        ],
+        "properties": {
+          "applied": {
+            "title": "Applied rules",
+            "description": "The rules that changed the transaction. Empty when there are only warnings.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ruleId",
+                "name",
+                "version",
+                "changes"
+              ],
+              "properties": {
+                "ruleId": {
+                  "type": "string",
+                  "description": "Unique id of the custom rule",
+                  "example": "b7d9e1c4-2f6a-4e83-a5b0-9c1d3e7f2a68"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name of the custom rule",
+                  "example": "Customer warehouse in Germany"
+                },
+                "version": {
+                  "type": "integer",
+                  "description": "Version of the custom rule that was applied",
+                  "example": 3
+                },
+                "changes": {
+                  "type": "array",
+                  "description": "What the rule changed",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "targetType",
+                      "target",
+                      "before",
+                      "after"
+                    ],
+                    "properties": {
+                      "targetType": {
+                        "type": "string",
+                        "enum": [
+                          "field",
+                          "concept"
+                        ],
+                        "description": "`field`: a field of the transaction. `concept`: a value of the determination, which is then not calculated.",
+                        "example": "field"
+                      },
+                      "target": {
+                        "type": "string",
+                        "description": "What was set: the path of the field in the VAT data model (for example `locations.shipTo`), or the name of the determination value (for example `POS_T1`, the place of supply)",
+                        "example": "locations.shipTo"
+                      },
+                      "before": {
+                        "description": "The value before the rule set it, or null when there was none. For a `concept` this is usually null: the value the determination would have calculated without the rule is not returned.",
+                        "nullable": true,
+                        "example": "NL"
+                      },
+                      "after": {
+                        "description": "The value the rule set: text, a number, or true or false",
+                        "example": "DE"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "warnings": {
+            "title": "Warnings",
+            "description": "Rules, or parts of rules, that were not applied. The determination continues without them. At most 20 warnings are returned; when there are more, one extra entry with an empty `ruleId` and `name` and version 0 states how many are not shown.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ruleId",
+                "name",
+                "version",
+                "type",
+                "message"
+              ],
+              "properties": {
+                "ruleId": {
+                  "type": "string",
+                  "description": "Unique id of the custom rule",
+                  "example": "e52c8f17-6b3d-4a90-8e1f-0d4b7c9a5f23"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name of the custom rule",
+                  "example": "Default delivery country"
+                },
+                "version": {
+                  "type": "integer",
+                  "description": "Version of the custom rule",
+                  "example": 1
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "invalid",
+                    "conflict",
+                    "noEffect"
+                  ],
+                  "description": "- `invalid`: the rule, or one of the values it sets, is no longer valid or could not be evaluated, and was skipped\n- `conflict`: another rule that comes first already set the same target, and that rule wins\n- `noEffect`: the value the rule sets cannot have an effect on this transaction, for example a tax code when the request does not use `useTaxCodes=true`",
+                  "example": "conflict"
+                },
+                "target": {
+                  "type": "string",
+                  "description": "The target the warning is about. Only present when the warning is about one value the rule sets.",
+                  "example": "locations.shipTo"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Explanation of the warning",
+                  "example": "Custom rule 'Default delivery country' also sets locations.shipTo; custom rule 'Customer warehouse in Germany' comes first and wins"
+                }
+              }
+            }
+          }
+        }
       },
       "determinationVatRequestBody": {
         "title": "VAT Determination request",

@@ -1,4 +1,11 @@
 # Change Log
+### v1.4.12 - 2026-12-22
+* Added `customRules` (object) to the ``` POST /v1/determination/vat/transactions ``` response: when your organization has custom rules set up in Tax Agile, it lists the rules that changed the transaction, the value before and after each change, and any warnings. It's only present when there is something to report
+* `customRules` can also be part of a 400 response with `VD003`, because a rule can be the reason the determination could not be completed
+* For stored transactions, `customRules` is part of the `response` returned by ``` GET /v1/determination/vat/transactions ``` and ``` GET /v1/determination/vat/transactions/{id} ```
+* Updated [API Documentation](../redoc-static.html)
+* Release note [Release](https://github.com/taxagile/developer-hub/releases/tag/v1.4.12)
+
 ### v1.4.11 - 2026-12-14
 * The Tax Agile API release of 2026-12-11 changed how amounts are converted between currencies. This release documents that change, and the cross rate through USD added on 2026-12-14
 * Changed ``` POST /v1/determination/vat/transactions ```: when no exchange rate is found for an amount that has to be converted to another currency, the API answers 400 with `VD003`, and the message states the required rate to send.
