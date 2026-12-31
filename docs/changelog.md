@@ -1,5 +1,5 @@
 # Change Log
-### v1.4.12 - 2026-12-22
+### v1.4.12 - 2026-12-31
 * Added `customRules` (object) to the ``` POST /v1/determination/vat/transactions ``` response: when your organization has custom rules set up in Tax Agile, it lists the rules that changed the transaction, the value before and after each change, and any warnings. It's only present when there is something to report
 * `customRules` can also be part of a 400 response with `VD003`, because a rule can be the reason the determination could not be completed
 * For stored transactions, `customRules` is part of the `response` returned by ``` GET /v1/determination/vat/transactions ``` and ``` GET /v1/determination/vat/transactions/{id} ```
